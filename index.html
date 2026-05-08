@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Bible Verse</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        text-align: center;
+    }
+    .card {
+        max-width: 700px;
+        padding: 30px;
+        border-radius: 20px;
+        background: #1f1f1f;
+        box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+    h1 {
+        margin-bottom: 20px;
+    }
+    .verse {
+        font-size: 1.4rem;
+        line-height: 1.6;
+    }
+    .reference {
+        margin-top: 20px;
+        font-size: 1rem;
+        opacity: 0.8;
+    }
+</style>
+</head>
+<body>
+<div class="card">
+    <h1>📖 Daily Bible Verse</h1>
+    <div class="verse" id="verse"></div>
+    <div class="reference" id="reference"></div>
+</div>
+
+<script>
+const verses = [
+    {
+        text: "For I know the plans I have for you, declares the Lord.",
+        ref: "Jeremiah 29:11"
+    },
+    {
+        text: "I can do all things through Christ who strengthens me.",
+        ref: "Philippians 4:13"
+    },
+    {
+        text: "The Lord is my shepherd; I shall not want.",
+        ref: "Psalm 23:1"
+    },
+    {
+        text: "Be strong and courageous. Do not be afraid.",
+        ref: "Joshua 1:9"
+    },
+    {
+        text: "With God all things are possible.",
+        ref: "Matthew 19:26"
+    },
+    {
+        text: "Trust in the Lord with all your heart.",
+        ref: "Proverbs 3:5"
+    },
+    {
+        text: "Let all that you do be done in love.",
+        ref: "1 Corinthians 16:14"
+    }
+];
+
+// Changes verse daily based on date
+const today = new Date();
+const dayNumber = Math.floor(today.getTime() / (1000 * 60 * 60 * 24));
+
+const verse = verses[dayNumber % verses.length];
+
+document.getElementById("verse").innerText = `"${verse.text}"`;
+document.getElementById("reference").innerText = verse.ref;
+</script>
+</body>
+</html>
